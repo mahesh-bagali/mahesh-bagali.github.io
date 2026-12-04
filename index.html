@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahesh Bagali | Python Backend Developer</title>
+    <meta name="description" content="Portfolio of Mahesh Bagali, Python Backend Developer specializing in FastAPI, PostgreSQL, Redis and Docker.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: #e5e7eb;
+            line-height: 1.7;
+        }
+        .container { width: 90%; max-width: 1050px; margin: auto; }
+        header {
+            padding: 22px 0;
+            border-bottom: 1px solid #263247;
+        }
+        nav { display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; }
+        .logo { color: #38bdf8; font-size: 22px; font-weight: bold; }
+        nav a { color: #cbd5e1; text-decoration: none; margin-left: 18px; }
+        nav a:hover { color: #38bdf8; }
+        .hero { padding: 100px 0 85px; }
+        .tag { color: #38bdf8; font-weight: bold; }
+        h1 { font-size: clamp(38px, 7vw, 62px); line-height: 1.15; margin: 18px 0; }
+        h1 span { color: #38bdf8; }
+        .hero p { max-width: 650px; color: #aab7ca; font-size: 18px; }
+        .btn {
+            display: inline-block; margin: 25px 12px 0 0; padding: 11px 20px;
+            border-radius: 7px; background: #0284c7; color: white; text-decoration: none;
+        }
+        .btn.secondary { background: transparent; border: 1px solid #475569; }
+        section { padding: 65px 0; }
+        h2 { font-size: 30px; margin-bottom: 25px; color: #f8fafc; }
+        .about { color: #aab7ca; max-width: 800px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .card {
+            background: #121d30; border: 1px solid #263247; border-radius: 12px;
+            padding: 23px;
+        }
+        .card h3 { color: #38bdf8; margin-bottom: 12px; }
+        .card p { color: #aab7ca; margin-bottom: 15px; }
+        .card a { color: #38bdf8; text-decoration: none; }
+        .skills { display: flex; flex-wrap: wrap; gap: 12px; }
+        .skills span {
+            background: #17263b; border: 1px solid #334155;
+            padding: 9px 15px; border-radius: 20px; color: #cbd5e1;
+        }
+        .contact { color: #aab7ca; }
+        footer { text-align: center; padding: 25px; border-top: 1px solid #263247; color: #94a3b8; }
+        @media (max-width: 600px) {
+            nav { align-items: flex-start; }
+            nav a { margin-left: 0; margin-right: 12px; }
+            .hero { padding: 70px 0; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Mahesh Bagali</div>
+                <div>
+                    <a href="#about">About</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="tag">PYTHON BACKEND DEVELOPER</div>
+                <h1>Hi, I'm Mahesh.<br>I build <span>Backend APIs.</span></h1>
+                <p>
+                    I am a Computer Science engineering student passionate about
+                    building reliable backend applications using Python, FastAPI,
+                    PostgreSQL, Redis and Docker.
+                </p>
+                <a class="btn" href="#projects">Explore My Projects</a>
+                <a class="btn secondary" href="https://github.com/mahesh-bagali" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container">
+                <h2>About Me</h2>
+                <p class="about">
+                    I am an engineering student at Jyothy Institute of Technology,
+                    Bangalore, working towards becoming a Python Backend Developer.
+                    I enjoy designing REST APIs, working with relational databases,
+                    implementing authentication, and deploying applications.
+                    I continuously improve my skills by building practical projects.
+                </p>
+            </div>
+        </section>
+
+        <section id="skills">
+            <div class="container">
+                <h2>Technical Skills</h2>
+                <div class="skills">
+                    <span>Python</span>
+                    <span>FastAPI</span>
+                    <span>SQLModel</span>
+                    <span>SQLAlchemy</span>
+                    <span>PostgreSQL</span>
+                    <span>Redis</span>
+                    <span>REST APIs</span>
+                    <span>JWT Authentication</span>
+                    <span>Docker</span>
+                    <span>Git & GitHub</span>
+                    <span>SQL</span>
+                    <span>Supabase</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <div class="container">
+                <h2>Featured Projects</h2>
+                <div class="grid">
+                    <article class="card">
+                        <h3>Student Management API</h3>
+                        <p>
+                            A backend application for managing students, courses
+                            and enrollments, with authentication, authorization,
+                            database operations and Redis caching.
+                        </p>
+                        <p><strong>Tech:</strong> FastAPI, PostgreSQL, SQLModel, Redis, Docker</p>
+                        <a href="https://github.com/mahesh-bagali/student-management-api" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+                    </article>
+
+                    <article class="card">
+                        <h3>URL Shortener API</h3>
+                        <p>
+                            A URL shortening service with user authentication,
+                            URL management, click analytics and Redis caching.
+                        </p>
+                        <p><strong>Tech:</strong> FastAPI, PostgreSQL, Redis, JWT, Docker</p>
+                        <a href="https://github.com/mahesh-bagali/url-shortener-api" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+                    </article>
+
+                    <article class="card">
+                        <h3>PDF RAG Assistant</h3>
+                        <p>
+                            A document question-answering application that
+                            processes uploaded PDFs and retrieves relevant
+                            information to answer user questions.
+                        </p>
+                        <p><strong>Tech:</strong> FastAPI, Streamlit, Supabase, pgvector, Gemini</p>
+                        <a href="https://github.com/mahesh-bagali/pdf-rag-assistant" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <h2>Contact</h2>
+                <p class="contact">
+                    Interested in backend development and opportunities to learn
+                    and contribute. Feel free to connect with me on GitHub.
+                </p>
+                <a class="btn" href="https://github.com/mahesh-bagali" target="_blank" rel="noopener noreferrer">Connect on GitHub</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        © 2026 Mahesh Bagali. Built with HTML and CSS.
+    </footer>
+</body>
+</html>
