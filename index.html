@@ -1,38 +1,35 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Mahesh Bagali — Python Backend Developer building backend systems, REST APIs and database-driven applications with FastAPI, PostgreSQL and Redis.">
-  <meta name="theme-color" content="#080808">
-  <meta property="og:title" content="Mahesh Bagali | Python Backend Developer">
-  <meta property="og:description" content="Explore my backend development projects, skills and experience.">
-  <title>Mahesh Bagali | Python Backend Developer</title>
+  <meta name="description" content="Mahesh Bagali — Developer portfolio showcasing Python, FastAPI, PostgreSQL, Redis and backend projects.">
+  <meta name="theme-color" content="#101010">
+  <title>Mahesh Bagali — Developer Portfolio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg: #080808;
-      --panel: #111;
-      --panel2: #151515;
-      --text: #f5f5f3;
-      --muted: #999995;
-      --subtle: #666661;
-      --accent: #ff704d;
-      --line: rgba(255,255,255,.11);
-      --mono: "DM Mono", monospace;
+      --bg: #101010;
+      --surface: #171717;
+      --surface-light: #1d1d1d;
+      --text: #f1f0ec;
+      --muted: #92918d;
+      --orange: #ff7138;
+      --border: rgba(255,255,255,.10);
+      --font: "DM Sans", sans-serif;
       --display: "Space Grotesk", sans-serif;
-      --body: "DM Sans", sans-serif;
-      --max: 1220px;
+      --mono: "DM Mono", monospace;
     }
 
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
     }
 
     html {
@@ -43,23 +40,9 @@
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: var(--body);
+      font-family: var(--font);
       line-height: 1.6;
       overflow-x: hidden;
-    }
-
-    body:before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: -1;
-      opacity: .23;
-      background-image:
-        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
-        linear-gradient(90deg,rgba(255,255,255,.025) 1px, transparent 1px);
-      background-size: 72px 72px;
-      mask-image: linear-gradient(to bottom,#000,transparent 88%);
     }
 
     a {
@@ -67,695 +50,638 @@
       text-decoration: none;
     }
 
-    button, a {
-      -webkit-tap-highlight-color: transparent;
+    button {
+      font: inherit;
     }
 
-    .shell {
-      width: min(var(--max),calc(100% - 64px));
+    ::selection {
+      background: var(--orange);
+      color: #111;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 64px));
       margin: auto;
     }
 
-    .mono { font-family: var(--mono); }
-    .accent { color: var(--accent); }
+    .orange {
+      color: var(--orange);
+    }
+
+    .mono {
+      font-family: var(--mono);
+    }
 
     /* NAVIGATION */
 
-    .site-header {
-      position: sticky;
+    .navbar {
+      position: fixed;
       top: 0;
-      z-index: 20;
-      background: rgba(8,8,8,.88);
-      backdrop-filter: blur(18px);
-      border-bottom: 1px solid transparent;
-      transition: border-color .25s;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(16,16,16,.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
     }
 
-    .site-header.scrolled {
-      border-color: var(--line);
-    }
-
-    .nav {
-      min-height: 82px;
+    .nav-inner {
+      height: 76px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 28px;
     }
 
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      font-weight: 800;
-      letter-spacing: .04em;
-      font-size: 13px;
+    .logo {
+      font-family: var(--display);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -1px;
     }
 
-    .brand-mark {
-      width: 32px;
-      height: 32px;
-      display: grid;
-      place-items: center;
-      background: var(--accent);
-      color: #111;
-      font: 700 16px var(--display);
+    .logo span {
+      color: var(--orange);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: clamp(18px,3vw,38px);
+      gap: 34px;
+      list-style: none;
     }
 
     .nav-links a {
-      color: #aaa9a5;
-      font: 500 10px var(--mono);
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      transition: color .2s;
+      color: var(--muted);
+      font-size: 13px;
+      transition: color .25s;
     }
 
     .nav-links a:hover {
-      color: var(--accent);
+      color: var(--orange);
     }
 
-    .nav-links .nav-cta {
-      color: #111;
-      background: var(--text);
-      padding: 12px 19px;
-      font-family: var(--body);
-      font-weight: 800;
+    .nav-contact {
+      color: var(--text) !important;
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 4px;
     }
 
-    .nav-links .nav-cta:hover {
-      color: #111;
-      background: var(--accent);
+    .nav-contact:hover {
+      border-color: var(--orange);
     }
 
     .menu-toggle {
       display: none;
-      border: 1px solid var(--line);
-      background: transparent;
+      background: none;
+      border: 0;
       color: var(--text);
-      padding: 9px 12px;
-      font: 12px var(--mono);
+      font-size: 25px;
       cursor: pointer;
     }
 
     /* HERO */
 
     .hero {
-      min-height: 690px;
-      display: grid;
-      grid-template-columns: 1.02fr .98fr;
+      min-height: 760px;
+      padding: 180px 0 110px;
+      display: flex;
       align-items: center;
-      gap: clamp(35px,6vw,90px);
-      padding: 95px 0 105px;
       position: relative;
     }
 
-    .hero-copy {
-      position: relative;
-      z-index: 2;
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      top: 100px;
+      right: -180px;
+      background: radial-gradient(circle, rgba(255,113,56,.10), transparent 70%);
+      pointer-events: none;
     }
 
-    .status {
+    .availability {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      color: #c1c0bb;
-      font: 10px var(--mono);
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      margin-bottom: 31px;
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 30px;
+      color: #c3c1bb;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .3px;
+      margin-bottom: 32px;
     }
 
-    .status:before {
-      content: "";
+    .availability-dot {
       width: 7px;
       height: 7px;
+      background: #73c991;
       border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 13px rgba(255,112,77,.75);
-      animation: pulse 2s infinite;
+      box-shadow: 0 0 10px rgba(115,201,145,.5);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      align-items: center;
+      gap: 70px;
     }
 
     .hero h1 {
-      font: 700 clamp(62px,8.2vw,112px)/.86 var(--display);
-      letter-spacing: -.085em;
-      text-transform: uppercase;
-      margin-left: -5px;
+      font-family: var(--display);
+      font-size: clamp(58px, 8vw, 100px);
+      line-height: .98;
+      letter-spacing: -6px;
+      font-weight: 600;
+      margin-bottom: 25px;
     }
 
     .hero h1 span {
-      display: block;
-      color: transparent;
-      -webkit-text-stroke: 1px rgba(245,245,243,.48);
+      color: var(--orange);
     }
 
-    .hero-rule {
-      width: 78px;
-      height: 6px;
-      background: var(--accent);
-      margin: 34px 0 26px;
+    .hero-role {
+      font-size: clamp(19px, 2.5vw, 25px);
+      color: #d0cec8;
+      margin-bottom: 20px;
+      font-weight: 500;
     }
 
-    .role-label {
-      color: var(--accent);
-      font: 11px var(--mono);
-      letter-spacing: .14em;
-      margin-bottom: 12px;
-    }
-
-    .typed-role { color: var(--text); }
-
-    .typing-cursor {
+    .typing {
+      color: var(--orange);
       display: inline-block;
-      color: var(--accent);
-      margin-left: 3px;
-      animation: blink .8s steps(2,start) infinite;
+      min-width: 240px;
     }
 
     .hero-description {
-      color: #aaa9a5;
-      max-width: 510px;
-      font-size: 15px;
+      max-width: 570px;
+      color: var(--muted);
+      font-size: 16px;
       line-height: 1.9;
+      margin-bottom: 34px;
     }
 
-    .hero-actions {
+    .hero-buttons {
       display: flex;
-      align-items: center;
+      gap: 14px;
       flex-wrap: wrap;
-      gap: 17px;
-      margin-top: 31px;
+      margin-bottom: 36px;
     }
 
-    .button {
+    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      min-height: 51px;
-      padding: 0 20px;
-      background: var(--accent);
-      color: #111;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      transition: transform .25s,background .25s;
+      gap: 10px;
+      padding: 13px 21px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: .25s;
     }
 
-    .button:hover {
+    .btn-primary {
+      background: var(--orange);
+      color: #111;
+    }
+
+    .btn-primary:hover {
+      background: #ff895a;
       transform: translateY(-3px);
-      background: #ff896b;
     }
 
-    .button-outline {
-      background: transparent;
+    .btn-secondary {
+      border: 1px solid var(--border);
       color: var(--text);
-      border: 1px solid var(--line);
     }
 
-    .button-outline:hover {
-      background: var(--text);
-      color: #111;
+    .btn-secondary:hover {
+      border-color: var(--orange);
+      color: var(--orange);
     }
 
-    .text-link {
-      color: #c4c3bf;
-      font: 11px var(--mono);
-      transition: color .2s;
-    }
-
-    .text-link:hover,
-    .social-inline a:hover {
-      color: var(--accent);
-    }
-
-    .social-inline {
-      display: flex;
-      gap: 17px;
-      margin-left: 8px;
-      color: #858580;
-      font: 11px var(--mono);
-    }
-
-    .code-window {
-      position: relative;
-      background: #101010;
-      border: 1px solid #30302d;
-      box-shadow: 0 28px 90px rgba(0,0,0,.5);
-      transform: perspective(1100px) rotateY(-3deg);
-      transition: transform .5s,border-color .3s;
-    }
-
-    .code-window:hover {
-      transform: perspective(1100px) rotateY(0) translateY(-5px);
-      border-color: rgba(255,112,77,.55);
-    }
-
-    .window-top {
-      height: 43px;
+    .social-links {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 0 15px;
-      border-bottom: 1px solid #292926;
-      color: #777772;
-      font: 10px var(--mono);
+      gap: 20px;
     }
 
-    .window-dots {
-      display: flex;
-      gap: 6px;
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      transition: .25s;
     }
 
-    .window-dots i {
-      display: block;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #e65d55;
+    .social-link:hover {
+      color: var(--orange);
+      transform: translateY(-3px);
     }
 
-    .window-dots i:nth-child(2) { background: #e6b64f; }
-    .window-dots i:nth-child(3) { background: #56a66c; }
+    .social-link svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
 
-    .window-tabs {
-      display: flex;
-      border-bottom: 1px solid #292926;
+    .hero-card {
+      background: linear-gradient(145deg, #202020, #151515);
+      border: 1px solid var(--border);
+      padding: 30px;
+      border-radius: 8px;
+      position: relative;
       overflow: hidden;
     }
 
-    .window-tabs span {
-      padding: 12px 13px;
-      color: #777772;
-      font: 10px var(--mono);
-      border-right: 1px solid #292926;
-      white-space: nowrap;
-    }
-
-    .window-tabs span:first-child {
-      color: var(--accent);
-      border-bottom: 2px solid var(--accent);
-    }
-
-    .code-body {
-      padding: 27px 24px 24px;
-      min-height: 300px;
-    }
-
-    .code-line {
-      display: flex;
-      gap: 20px;
-      margin: 9px 0;
-      color: #bdbdb6;
-      font: 12px/1.7 var(--mono);
-    }
-
-    .line-no {
-      color: #555550;
-      width: 13px;
-      text-align: right;
-      flex: 0 0 13px;
-      user-select: none;
-    }
-
-    .code-key { color: #e58b6e; }
-    .code-string { color: #d8c27a; }
-    .code-value { color: #8bb9a1; }
-    .code-muted { color: #777772; }
-
-    .window-bottom {
-      display: flex;
-      justify-content: space-between;
-      border-top: 1px solid #292926;
-      padding: 10px 15px;
-      color: #777772;
-      font: 9px var(--mono);
-    }
-
-    .hero-index {
+    .hero-card::after {
+      content: "";
       position: absolute;
-      right: 0;
-      bottom: 28px;
-      color: #4c4c47;
-      font: 10px var(--mono);
-      letter-spacing: .16em;
+      width: 180px;
+      height: 180px;
+      background: rgba(255,113,56,.08);
+      filter: blur(65px);
+      right: -60px;
+      bottom: -80px;
     }
 
-    /* SHARED SECTIONS */
-
-    .section {
-      padding: 92px 0;
-      border-top: 1px solid var(--line);
+    .card-label {
+      color: var(--orange);
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 22px;
     }
 
-    .section-head {
+    .hero-card h3 {
+      font-family: var(--display);
+      font-size: 25px;
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+
+    .hero-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+      margin-bottom: 25px;
+    }
+
+    .card-tags {
       display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      color: #c5c2bb;
+      font-family: var(--mono);
+      font-size: 10px;
+      border-radius: 3px;
+    }
+
+    .card-arrow {
+      position: absolute;
+      right: 27px;
+      top: 25px;
+      color: var(--orange);
+      font-size: 20px;
+    }
+
+    /* COMMON SECTIONS */
+
+    section {
+      padding: 110px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: flex-end;
       justify-content: space-between;
-      align-items: end;
-      gap: 25px;
-      margin-bottom: 42px;
+      gap: 30px;
+      margin-bottom: 55px;
     }
 
     .section-kicker {
-      color: var(--accent);
-      font: 10px var(--mono);
-      letter-spacing: .16em;
+      font-family: var(--mono);
+      color: var(--orange);
+      font-size: 11px;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
-      margin-bottom: 12px;
+      margin-bottom: 13px;
     }
 
     .section-title {
-      font: 600 clamp(34px,5vw,57px)/1 var(--display);
-      letter-spacing: -.06em;
+      font-family: var(--display);
+      font-size: clamp(36px, 5vw, 55px);
+      letter-spacing: -2px;
+      line-height: 1.1;
     }
 
     .section-note {
-      max-width: 290px;
       color: var(--muted);
-      font-size: 12px;
-      line-height: 1.8;
+      font-size: 13px;
+      max-width: 270px;
     }
 
     /* ABOUT */
 
     .about-grid {
       display: grid;
-      grid-template-columns: .8fr 1.2fr;
-      gap: 75px;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
     }
 
-    .about-stamp {
-      min-height: 260px;
-      border: 1px solid var(--line);
-      background:
-        radial-gradient(circle at 80% 15%,rgba(255,112,77,.13),transparent 34%),
-        #101010;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 25px;
+    .about-copy {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 2;
     }
 
-    .about-stamp strong {
-      font: 700 75px/.9 var(--display);
-      letter-spacing: -.08em;
+    .about-copy p + p {
+      margin-top: 18px;
     }
 
-    .about-stamp span {
-      color: var(--accent);
-      font: 10px var(--mono);
-      letter-spacing: .13em;
+    .about-highlight {
+      border-left: 2px solid var(--orange);
+      padding: 10px 0 10px 24px;
     }
 
-    .about-copy p {
-      color: #aaa9a5;
-      font-size: 15px;
-      line-height: 1.95;
-      margin-bottom: 18px;
+    .about-highlight h3 {
+      font-family: var(--display);
+      font-size: 23px;
+      margin-bottom: 13px;
     }
 
-    .about-facts {
-      display: grid;
-      grid-template-columns: repeat(2,1fr);
-      gap: 14px;
-      margin-top: 28px;
-    }
-
-    .fact {
-      border-top: 1px solid var(--line);
-      padding-top: 13px;
-    }
-
-    .fact span {
-      display: block;
-      color: var(--subtle);
-      font: 9px var(--mono);
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-
-    .fact strong {
-      display: block;
-      margin-top: 5px;
-      font: 500 13px var(--display);
+    .about-highlight p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
     }
 
     /* PROJECTS */
 
-    .projects {
-      border-top: 1px solid var(--line);
-    }
-
-    .project-row {
+    .projects-grid {
       display: grid;
-      grid-template-columns: 65px 180px minmax(0,1fr) 220px 30px;
-      align-items: center;
-      gap: 25px;
-      padding: 31px 0;
-      border-bottom: 1px solid var(--line);
-      transition: padding .3s,background .3s;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
     }
 
-    .project-row:hover {
-      padding-left: 14px;
-      padding-right: 14px;
-      background: rgba(255,255,255,.018);
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+      transition: transform .3s, border-color .3s;
     }
 
-    .project-num {
-      color: var(--accent);
-      font: 12px var(--mono);
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255,113,56,.5);
     }
 
-    .project-main h3 {
-      font: 600 clamp(21px,3vw,31px)/1.2 var(--display);
-      letter-spacing: -.04em;
-    }
-
-    .project-main p {
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 8px;
-      max-width: 610px;
+    .project-preview-link {
+      display: block;
+      overflow: hidden;
+      background: #1b1b1b;
     }
 
     .project-preview {
-      height: 116px;
-      overflow: hidden;
-      position: relative;
-      border: 1px solid rgba(255,255,255,.13);
-      background: linear-gradient(135deg,#171717,#0d0d0d);
-      display: grid;
-      place-items: center;
-      transition: border-color .3s,transform .3s;
-    }
-
-    .project-row:hover .project-preview {
-      border-color: rgba(255,112,77,.65);
-      transform: translateY(-3px);
-    }
-
-    .project-preview svg {
       display: block;
       width: 100%;
-      height: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      transition: transform .5s;
     }
 
-    .project-preview-label {
-      position: absolute;
-      left: 9px;
-      bottom: 7px;
-      color: rgba(255,255,255,.65);
-      font: 7px var(--mono);
-      letter-spacing: .12em;
+    .project-card:hover .project-preview {
+      transform: scale(1.035);
+    }
+
+    .project-content {
+      padding: 27px;
+    }
+
+    .project-type {
+      color: var(--orange);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 1px;
       text-transform: uppercase;
+      margin-bottom: 12px;
     }
 
-    .project-stack {
+    .project-title {
+      font-family: var(--display);
+      font-size: 25px;
+      margin-bottom: 13px;
+      transition: color .2s;
+    }
+
+    .project-title a:hover {
+      color: var(--orange);
+    }
+
+    .project-description {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+      min-height: 75px;
+      margin-bottom: 20px;
+    }
+
+    .project-tech {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 8px;
+      margin-bottom: 23px;
     }
 
-    .chip {
-      color: #aaa9a5;
-      border: 1px solid #33332f;
+    .project-tech span {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: #c5c2bb;
+      background: #242424;
       padding: 6px 9px;
-      font: 9px var(--mono);
-    }
-
-    .project-arrow {
-      color: var(--accent);
-      font-size: 22px;
-      transition: transform .2s;
-    }
-
-    .project-row:hover .project-arrow {
-      transform: translate(4px,-4px);
+      border-radius: 3px;
     }
 
     .project-links {
       display: flex;
-      gap: 15px;
+      gap: 20px;
       flex-wrap: wrap;
-      margin-top: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
     }
 
     .project-links a {
-      color: var(--accent);
-      font: 10px var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: #d8d5ce;
+      transition: color .2s;
     }
 
     .project-links a:hover {
-      text-decoration: underline;
+      color: var(--orange);
     }
 
-    .project-highlights {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px 14px;
-      margin-top: 11px;
-      color: #858580;
-      font: 10px var(--mono);
-    }
-
-    .project-highlights span:before {
-      content: "✓ ";
-      color: var(--accent);
+    .project-links span {
+      color: var(--orange);
+      margin-left: 4px;
     }
 
     /* SKILLS */
 
-    .skills-layout {
+    .skills-grid {
       display: grid;
-      grid-template-columns: repeat(4,1fr);
-      border: 1px solid var(--line);
-    }
-
-    .skill-box {
-      padding: 25px 21px;
-      min-height: 190px;
-      border-right: 1px solid var(--line);
-    }
-
-    .skill-box:last-child {
-      border-right: 0;
-    }
-
-    .skill-box h3 {
-      color: var(--accent);
-      font: 10px var(--mono);
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-    }
-
-    .skill-box p {
-      color: #c4c3bf;
-      font: 13px/2 var(--display);
-    }
-
-    /* EDUCATION AND CONTACT */
-
-    .end-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-
-    .end-card {
-      border: 1px solid var(--line);
-      padding: 30px;
-      background: #101010;
-    }
-
-    .end-card h3 {
-      font: 600 23px var(--display);
-      margin-bottom: 17px;
-    }
-
-    .end-card p {
-      color: var(--muted);
-      font-size: 13px;
-      margin: 6px 0;
-    }
-
-    .end-card strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .contact-card {
-      background: var(--accent);
-      color: #111;
-      border-color: var(--accent);
-    }
-
-    .contact-card .section-kicker,
-    .contact-card p {
-      color: rgba(17,17,17,.72);
-    }
-
-    .contact-card h3 {
-      font-size: clamp(28px,4vw,42px);
-      line-height: 1.05;
-      letter-spacing: -.05em;
-    }
-
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
+      grid-template-columns: repeat(2, 1fr);
       gap: 18px;
     }
 
-    .contact-card a {
-      display: inline-block;
-      margin-top: 17px;
-      font: 700 11px var(--mono);
-      border-bottom: 1px solid rgba(17,17,17,.45);
-      padding-bottom: 4px;
-      overflow-wrap: anywhere;
+    .skill-card {
+      padding: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      transition: border-color .25s;
+    }
+
+    .skill-card:hover {
+      border-color: rgba(255,113,56,.45);
+    }
+
+    .skill-card h3 {
+      font-family: var(--display);
+      font-size: 19px;
+      margin-bottom: 20px;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .skill-list span {
+      padding: 9px 13px;
+      background: #222;
+      border: 1px solid var(--border);
+      color: #c9c6bf;
+      font-family: var(--mono);
+      font-size: 11px;
+      border-radius: 3px;
+    }
+
+    /* EDUCATION */
+
+    .education-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+      padding: 35px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .education-card h3 {
+      font-family: var(--display);
+      font-size: 23px;
+      margin-bottom: 8px;
+    }
+
+    .education-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .education-year {
+      color: var(--orange);
+      font-family: var(--mono);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    /* CONTACT */
+
+    .contact-section {
+      text-align: center;
+      padding: 130px 0;
+    }
+
+    .contact-section .section-title {
+      max-width: 750px;
+      margin: auto;
+    }
+
+    .contact-description {
+      max-width: 510px;
+      color: var(--muted);
+      margin: 22px auto 30px;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .contact-section .btn {
+      margin-bottom: 35px;
+    }
+
+    .contact-socials {
+      justify-content: center;
     }
 
     /* FOOTER */
 
     footer {
-      border-top: 1px solid var(--line);
-      padding: 25px 0 35px;
-      color: #777772;
-      font: 10px var(--mono);
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
     }
 
     .footer-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 15px;
-      flex-wrap: wrap;
+      gap: 20px;
     }
 
-    .footer-social {
+    .footer-name {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .footer-tagline {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 4px;
+    }
+
+    .footer-right {
       display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
     }
 
-    .footer-social a:hover {
-      color: var(--accent);
+    .copyright {
+      color: var(--muted);
+      font-size: 10px;
     }
 
     /* ANIMATIONS */
 
     .reveal {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity .7s,transform .7s;
+      transform: translateY(25px);
+      transition: opacity .7s ease, transform .7s ease;
     }
 
     .reveal.visible {
@@ -763,923 +689,754 @@
       transform: translateY(0);
     }
 
-    .hero-copy > * {
-      animation: rise .75s both;
-    }
+    /* RESPONSIVE */
 
-    .hero-copy > *:nth-child(2) { animation-delay: .08s; }
-    .hero-copy > *:nth-child(3) { animation-delay: .16s; }
-    .hero-copy > *:nth-child(4) { animation-delay: .23s; }
-    .hero-copy > *:nth-child(5) { animation-delay: .3s; }
-    .hero-copy > *:nth-child(6) { animation-delay: .36s; }
-
-    .code-window {
-      animation: rise .9s .2s both;
-    }
-
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(22px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes pulse {
-      0%,100% { box-shadow: 0 0 0 0 rgba(255,112,77,.4); }
-      50% { box-shadow: 0 0 0 6px rgba(255,112,77,0); }
-    }
-
-    @keyframes blink {
-      to { visibility: hidden; }
-    }
-
-    /* TABLET */
-
-    @media(max-width:900px) {
-      .hero {
-        min-height: auto;
+    @media (max-width: 850px) {
+      .hero-grid {
         grid-template-columns: 1fr;
-        padding: 85px 0;
+        gap: 45px;
       }
 
-      .hero-copy { max-width: 720px; }
-
-      .code-window {
-        max-width: 680px;
-        transform: none;
+      .hero-card {
+        max-width: 520px;
       }
 
-      .code-window:hover {
-        transform: translateY(-4px);
+      .about-grid {
+        gap: 40px;
       }
 
-      .about-grid { gap: 35px; }
-
-      .skills-layout {
-        grid-template-columns: repeat(2,1fr);
-      }
-
-      .skill-box:nth-child(2) { border-right: 0; }
-
-      .skill-box:nth-child(-n+2) {
-        border-bottom: 1px solid var(--line);
-      }
-
-      .project-row {
-        grid-template-columns: 48px 145px minmax(0,1fr) 25px;
-      }
-
-      .project-preview { height: 105px; }
-
-      .project-stack { grid-column: 3; }
-
-      .project-arrow {
-        grid-column: 4;
-        grid-row: 1;
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
       }
     }
 
-    /* MOBILE */
-
-    @media(max-width:650px) {
-      .shell {
-        width: min(100% - 36px,540px);
+    @media (max-width: 650px) {
+      .container {
+        width: min(100% - 38px, 1120px);
       }
 
-      .nav { min-height: 70px; }
+      .nav-inner {
+        height: 68px;
+      }
 
-      .menu-toggle { display: block; }
+      .menu-toggle {
+        display: block;
+      }
 
       .nav-links {
         display: none;
         position: absolute;
-        top: 69px;
+        top: 68px;
         left: 0;
-        right: 0;
-        padding: 22px 25px 25px;
-        background: #101010;
-        border-bottom: 1px solid var(--line);
+        width: 100%;
+        padding: 25px 25px 30px;
+        background: #151515;
+        border-bottom: 1px solid var(--border);
         flex-direction: column;
-        align-items: stretch;
-        gap: 20px;
+        align-items: flex-start;
+        gap: 22px;
       }
 
-      .nav-links.open { display: flex; }
-
-      .nav-links .nav-cta { text-align: center; }
+      .nav-links.open {
+        display: flex;
+      }
 
       .hero {
-        padding: 72px 0 80px;
-        gap: 45px;
+        min-height: auto;
+        padding: 145px 0 85px;
       }
 
       .hero h1 {
-        font-size: clamp(57px,15vw,85px);
+        font-size: clamp(54px, 15vw, 76px);
+        letter-spacing: -4px;
       }
 
-      .hero-description { font-size: 13px; }
-
-      .hero-actions { gap: 15px; }
-
-      .social-inline {
-        width: 100%;
-        margin: 7px 0 0;
-        flex-wrap: wrap;
+      .hero-description {
+        font-size: 14px;
       }
 
-      .code-body {
-        padding: 18px 12px;
-        min-height: 270px;
+      section {
+        padding: 80px 0;
       }
-
-      .code-line {
-        font-size: 9px;
-        gap: 11px;
-      }
-
-      .window-tabs span {
-        padding: 10px 8px;
-        font-size: 8px;
-      }
-
-      .section { padding: 68px 0; }
-
-      .section-head {
-        display: block;
-        margin-bottom: 30px;
-      }
-
-      .section-note { margin-top: 15px; }
 
       .about-grid,
-      .end-grid {
+      .projects-grid,
+      .skills-grid {
         grid-template-columns: 1fr;
       }
 
-      .about-stamp { min-height: 190px; }
-      .about-stamp strong { font-size: 62px; }
-
-      .project-row {
-        gap: 11px;
-        padding: 25px 0;
-        grid-template-columns: 30px minmax(0,1fr) 20px;
+      .about-grid {
+        gap: 35px;
       }
 
-      .project-preview {
-        grid-column: 2;
-        height: 145px;
-        margin-bottom: 3px;
+      .project-content {
+        padding: 22px;
       }
 
-      .project-main { grid-column: 2; }
-
-      .project-main p { font-size: 11px; }
-
-      .project-stack {
-        grid-column: 2;
-        gap: 5px;
+      .project-description {
+        min-height: 0;
       }
 
-      .project-arrow {
-        grid-column: 3;
-        grid-row: 1;
+      .education-card {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 25px;
       }
-
-      .chip {
-        font-size: 8px;
-        padding: 5px 7px;
-      }
-
-      .skills-layout {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .skill-box {
-        padding: 19px 13px;
-        min-height: 165px;
-      }
-
-      .skill-box p { font-size: 11px; }
 
       .footer-inner {
-        flex-direction: column;
         align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .contact-section {
+        padding: 90px 0;
       }
     }
 
-    @media(prefers-reduced-motion:reduce) {
-      *,
-      *:before,
-      *:after {
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
         animation-duration: .01ms !important;
         transition-duration: .01ms !important;
-        scroll-behavior: auto !important;
       }
 
       .reveal {
         opacity: 1;
         transform: none;
       }
-
-      .typing-cursor { animation: none; }
     }
   </style>
 </head>
 
 <body>
 
-<header class="site-header" id="top">
-  <div class="shell nav">
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">MB<span>.</span></a>
 
-    <a class="brand" href="#top" aria-label="Mahesh Bagali home">
-      <span class="brand-mark">M</span>
-      <span>MAHESH BAGALI</span>
-    </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+        ☰
+      </button>
 
-    <button class="menu-toggle" id="menuToggle"
-      aria-expanded="false" aria-controls="navLinks">
-      MENU +
-    </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">Profile</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact" class="nav-contact">Let's Talk ↗</a></li>
+      </ul>
+    </div>
+  </header>
 
-    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-      <a href="#work">Work</a>
-      <a href="#skills">Skills</a>
-      <a href="#about">About</a>
-      <a href="#education">Education</a>
-      <a class="nav-cta" href="#contact">Let's talk ↗</a>
-    </nav>
+  <main>
 
-  </div>
-</header>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
 
-<main>
+        <div class="hero-main">
+          <div class="availability">
+            <span class="availability-dot"></span>
+            OPEN TO OPPORTUNITIES
+          </div>
 
-  <!-- HERO -->
+          <h1>Mahesh<br><span>Bagali.</span></h1>
 
-  <section class="shell hero">
+          <div class="hero-role">
+            I build <span class="typing" id="typingText">backend systems.</span>
+          </div>
 
-    <div class="hero-copy">
+          <p class="hero-description">
+            I enjoy creating practical applications, designing APIs and
+            working with databases to solve real-world problems through code.
+          </p>
 
-      <div class="status">
-        Python backend development
-      </div>
+          <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">
+              Explore Projects ↗
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              Get in Touch
+            </a>
+          </div>
 
-      <h1>MAHESH<span>BAGALI</span></h1>
+          <div class="social-links">
 
-      <div class="hero-rule"></div>
+            <!-- GitHub -->
+            <a class="social-link" href="https://github.com/mahesh-bagali"
+               target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.31-3.76-1.31-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1.74 2.02 3.48 1.54.1-.72.4-1.2.72-1.48-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.68.11 2.96.72.78 1.16 1.78 1.16 3 0 4.3-2.62 5.25-5.11 5.52.4.35.76 1.02.76 2.06v3.05c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/>
+              </svg>
+            </a>
 
-      <p class="role-label">
-        I BUILD <span id="typedRole" class="typed-role">BACKEND SYSTEMS</span><span class="typing-cursor" aria-hidden="true">|</span>
-      </p>
+            <!-- LinkedIn -->
+            <a class="social-link" href="https://www.linkedin.com/in/mahesh-bagali/"
+               target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.45 2H3.55C2.7 2 2 2.67 2 3.5v17c0 .83.7 1.5 1.55 1.5h16.9c.85 0 1.55-.67 1.55-1.5v-17c0-.83-.7-1.5-1.55-1.5ZM8 19H5V9h3v10ZM6.5 7.7a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-4.87c0-1.16-.02-2.65-1.62-2.65-1.62 0-1.87 1.27-1.87 2.57V19h-3V9h2.88v1.37h.04c.4-.76 1.38-1.56 2.84-1.56 3.04 0 3.61 2 3.61 4.6V19Z"/>
+              </svg>
+            </a>
 
-      <p class="hero-description">
-        I build scalable backend systems, REST APIs and database-driven
-        applications using Python, FastAPI, PostgreSQL and Redis.
-        Focused on clean architecture, secure authentication, efficient
-        data handling and practical software that solves real problems.
-      </p>
+            <!-- Email -->
+            <a class="social-link" href="mailto:mahesh.bagali.dev@gmail.com" aria-label="Email">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm-.4 4.2-6.5 5.1a1.8 1.8 0 0 1-2.2 0L4.4 8.2a1 1 0 1 1 1.2-1.6l6.4 5.1 6.4-5.1a1 1 0 0 1 1.2 1.6Z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
 
-      <div class="hero-actions">
-
-        <a class="button" href="#work">
-          Explore selected work <span>↗</span>
+        <a href="https://github.com/mahesh-bagali/student-management-api"
+           target="_blank" rel="noopener noreferrer"
+           class="hero-card">
+          <span class="card-arrow">↗</span>
+          <div class="card-label">Featured Project</div>
+          <h3>Student<br>Management API</h3>
+          <p>
+            A REST API application with authentication, role-based access,
+            PostgreSQL database integration and Redis caching.
+          </p>
+          <div class="card-tags">
+            <span class="tag">FastAPI</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">Redis</span>
+            <span class="tag">Docker</span>
+          </div>
         </a>
 
-        <a class="button button-outline" href="resume.pdf" download>
-          Download resume ↓
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="about">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <div class="section-kicker">Profile</div>
+            <h2 class="section-title">A little about me<span class="orange">.</span></h2>
+          </div>
+        </div>
+
+        <div class="about-grid reveal">
+          <div class="about-copy">
+            <p>
+              I'm a developer who enjoys building practical software and
+              solving problems through code. I work with Python, FastAPI
+              and PostgreSQL, with hands-on experience developing APIs,
+              authentication systems, database integrations and caching solutions.
+            </p>
+
+            <p>
+              I believe in learning by building. Each project gives me an
+              opportunity to understand software design, improve my coding
+              skills and create applications that solve useful problems.
+            </p>
+          </div>
+
+          <div class="about-highlight">
+            <h3>Building ideas into working software.</h3>
+            <p>
+              From designing REST APIs to integrating databases and
+              implementing authentication, I focus on writing structured,
+              maintainable code and continuously improving through practical work.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <div>
+            <div class="section-kicker">Selected Work</div>
+            <h2 class="section-title">Things I've built<span class="orange">.</span></h2>
+          </div>
+          <p class="section-note">
+            A selection of applications built through hands-on development.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+
+          <!-- STUDENT MANAGEMENT API -->
+          <article class="project-card reveal">
+
+            <a class="project-preview-link"
+               href="https://github.com/mahesh-bagali/student-management-api"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="View Student Management API source code">
+
+              <svg class="project-preview" viewBox="0 0 800 450"
+                   xmlns="http://www.w3.org/2000/svg" role="img"
+                   aria-label="Student Management API dashboard preview">
+                <rect width="800" height="450" fill="#171717"/>
+                <rect x="0" y="0" width="800" height="52" fill="#202020"/>
+                <circle cx="28" cy="26" r="6" fill="#ff7138"/>
+                <text x="48" y="31" fill="#f1f0ec" font-size="15" font-family="Arial">Student Management</text>
+                <rect x="24" y="78" width="150" height="340" rx="5" fill="#222"/>
+                <text x="43" y="112" fill="#ff7138" font-size="12" font-family="Arial">DASHBOARD</text>
+                <text x="43" y="158" fill="#ddd" font-size="13" font-family="Arial">Overview</text>
+                <text x="43" y="194" fill="#888" font-size="13" font-family="Arial">Students</text>
+                <text x="43" y="230" fill="#888" font-size="13" font-family="Arial">Courses</text>
+                <text x="43" y="266" fill="#888" font-size="13" font-family="Arial">Settings</text>
+                <text x="205" y="104" fill="#f1f0ec" font-size="22" font-family="Arial">Overview</text>
+                <rect x="205" y="125" width="170" height="85" rx="5" fill="#252525" stroke="#393939"/>
+                <rect x="390" y="125" width="170" height="85" rx="5" fill="#252525" stroke="#393939"/>
+                <rect x="575" y="125" width="195" height="85" rx="5" fill="#252525" stroke="#393939"/>
+                <text x="225" y="155" fill="#999" font-size="12" font-family="Arial">Total Students</text>
+                <text x="225" y="190" fill="#ff7138" font-size="28" font-family="Arial">248</text>
+                <text x="410" y="155" fill="#999" font-size="12" font-family="Arial">Courses</text>
+                <text x="410" y="190" fill="#f1f0ec" font-size="28" font-family="Arial">16</text>
+                <text x="595" y="155" fill="#999" font-size="12" font-family="Arial">API Status</text>
+                <text x="595" y="190" fill="#73c991" font-size="22" font-family="Arial">● Active</text>
+                <rect x="205" y="232" width="565" height="175" rx="5" fill="#202020" stroke="#393939"/>
+                <text x="228" y="264" fill="#f1f0ec" font-size="15" font-family="Arial">Recent Students</text>
+                <path d="M225 282H750 M225 326H750 M225 369H750" stroke="#393939"/>
+                <g fill="#bdbbb5" font-size="12" font-family="Arial">
+                  <text x="230" y="310">Student Name</text>
+                  <text x="450" y="310">Course</text>
+                  <text x="650" y="310">Status</text>
+                  <text x="230" y="353">Alex Johnson</text>
+                  <text x="450" y="353">Computer Science</text>
+                  <text x="650" y="353">Active</text>
+                  <text x="230" y="393">Sarah Williams</text>
+                  <text x="450" y="393">Information Science</text>
+                  <text x="650" y="393">Active</text>
+                </g>
+              </svg>
+            </a>
+
+            <div class="project-content">
+              <div class="project-type">REST API · Backend</div>
+              <h3 class="project-title">
+                <a href="https://github.com/mahesh-bagali/student-management-api"
+                   target="_blank" rel="noopener noreferrer">
+                  Student Management API ↗
+                </a>
+              </h3>
+
+              <p class="project-description">
+                A student and course management system featuring REST APIs,
+                JWT authentication, role-based authorization, PostgreSQL
+                and Redis caching.
+              </p>
+
+              <div class="project-tech">
+                <span>FastAPI</span>
+                <span>PostgreSQL</span>
+                <span>Redis</span>
+                <span>Docker</span>
+                <span>Pytest</span>
+              </div>
+
+              <div class="project-links">
+                <a href="https://github.com/mahesh-bagali/student-management-api"
+                   target="_blank" rel="noopener noreferrer">
+                  GitHub <span>↗</span>
+                </a>
+                <a href="https://student-management-api-sg.onrender.com/docs"
+                   target="_blank" rel="noopener noreferrer">
+                  Live API Docs <span>↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- URL SHORTENER -->
+          <article class="project-card reveal">
+
+            <a class="project-preview-link"
+               href="https://github.com/mahesh-bagali/url-shortener-api"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="View URL Shortener API source code">
+
+              <svg class="project-preview" viewBox="0 0 800 450"
+                   xmlns="http://www.w3.org/2000/svg" role="img"
+                   aria-label="URL Shortener application preview">
+                <rect width="800" height="450" fill="#171717"/>
+                <circle cx="400" cy="210" r="170" fill="#ff7138" opacity=".035"/>
+                <text x="400" y="93" text-anchor="middle" fill="#ff7138" font-size="12" letter-spacing="3" font-family="Arial">URL SHORTENER</text>
+                <text x="400" y="145" text-anchor="middle" fill="#f1f0ec" font-size="32" font-weight="bold" font-family="Arial">Shorten your links.</text>
+                <text x="400" y="178" text-anchor="middle" fill="#999" font-size="14" font-family="Arial">Create simple, shareable links.</text>
+                <rect x="130" y="218" width="540" height="65" rx="7" fill="#242424" stroke="#454545"/>
+                <text x="158" y="257" fill="#888" font-size="15" font-family="Arial">https://your-long-url.com/example</text>
+                <rect x="540" y="225" width="116" height="51" rx="4" fill="#ff7138"/>
+                <text x="598" y="256" fill="#111" font-size="14" font-weight="bold" text-anchor="middle" font-family="Arial">Shorten</text>
+                <rect x="130" y="309" width="540" height="75" rx="7" fill="#202020" stroke="#393939"/>
+                <text x="155" y="339" fill="#999" font-size="11" font-family="Arial">YOUR SHORT LINK</text>
+                <text x="155" y="364" fill="#ff895a" font-size="17" font-family="Arial">short.ly/aB12x</text>
+                <text x="630" y="364" fill="#ddd" font-size="13" text-anchor="end" font-family="Arial">Copy ↗</text>
+              </svg>
+            </a>
+
+            <div class="project-content">
+              <div class="project-type">REST API · Web Service</div>
+              <h3 class="project-title">
+                <a href="https://github.com/mahesh-bagali/url-shortener-api"
+                   target="_blank" rel="noopener noreferrer">
+                  URL Shortener API ↗
+                </a>
+              </h3>
+
+              <p class="project-description">
+                A URL shortening service with secure user authentication,
+                owned links, fast redirects, Redis caching and click tracking.
+              </p>
+
+              <div class="project-tech">
+                <span>FastAPI</span>
+                <span>PostgreSQL</span>
+                <span>Redis</span>
+                <span>JWT</span>
+                <span>Docker</span>
+              </div>
+
+              <div class="project-links">
+                <a href="https://github.com/mahesh-bagali/url-shortener-api"
+                   target="_blank" rel="noopener noreferrer">
+                  GitHub <span>↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PDF RAG ASSISTANT -->
+          <article class="project-card reveal">
+
+            <a class="project-preview-link"
+               href="https://github.com/mahesh-bagali/pdf-rag-assistant"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="View PDF RAG Assistant source code">
+
+              <svg class="project-preview" viewBox="0 0 800 450"
+                   xmlns="http://www.w3.org/2000/svg" role="img"
+                   aria-label="PDF RAG Assistant application preview">
+                <rect width="800" height="450" fill="#171717"/>
+                <rect x="0" y="0" width="800" height="52" fill="#202020"/>
+                <text x="28" y="32" fill="#ff7138" font-size="16" font-weight="bold" font-family="Arial">PDF Assistant</text>
+                <text x="730" y="32" fill="#888" font-size="12" text-anchor="end" font-family="Arial">DOCUMENT Q&A</text>
+                <rect x="35" y="85" width="215" height="320" rx="6" fill="#222" stroke="#393939"/>
+                <text x="58" y="120" fill="#f1f0ec" font-size="17" font-family="Arial">Your Documents</text>
+                <rect x="58" y="145" width="170" height="55" rx="4" fill="#2d2d2d"/>
+                <text x="75" y="179" fill="#ff895a" font-size="13" font-family="Arial">PDF Document 01</text>
+                <rect x="58" y="212" width="170" height="55" rx="4" fill="#2d2d2d"/>
+                <text x="75" y="246" fill="#bdbbb5" font-size="13" font-family="Arial">PDF Document 02</text>
+                <rect x="58" y="291" width="170" height="55" rx="4" fill="#ff7138" opacity=".12" stroke="#ff7138"/>
+                <text x="143" y="324" fill="#ff895a" text-anchor="middle" font-size="13" font-family="Arial">+ Upload PDF</text>
+                <rect x="275" y="85" width="490" height="320" rx="6" fill="#202020" stroke="#393939"/>
+                <text x="305" y="125" fill="#f1f0ec" font-size="20" font-family="Arial">Ask your documents</text>
+                <rect x="305" y="153" width="410" height="70" rx="6" fill="#292929"/>
+                <text x="325" y="183" fill="#aaa" font-size="13" font-family="Arial">What are the key points in this document?</text>
+                <text x="325" y="204" fill="#ff895a" font-size="11" font-family="Arial">YOU</text>
+                <rect x="305" y="244" width="410" height="105" rx="6" fill="#292929"/>
+                <text x="325" y="272" fill="#ff895a" font-size="12" font-family="Arial">AI RESPONSE</text>
+                <text x="325" y="299" fill="#ddd" font-size="13" font-family="Arial">Based on the uploaded document,</text>
+                <text x="325" y="320" fill="#ddd" font-size="13" font-family="Arial">here are the main points and details...</text>
+                <text x="325" y="339" fill="#888" font-size="10" font-family="Arial">Generated from document context</text>
+                <rect x="305" y="365" width="410" height="25" rx="4" fill="#303030"/>
+              </svg>
+            </a>
+
+            <div class="project-content">
+              <div class="project-type">AI Application · Document Q&A</div>
+              <h3 class="project-title">
+                <a href="https://github.com/mahesh-bagali/pdf-rag-assistant"
+                   target="_blank" rel="noopener noreferrer">
+                  PDF RAG Assistant ↗
+                </a>
+              </h3>
+
+              <p class="project-description">
+                An application that lets users upload PDFs and ask questions
+                about their documents using document retrieval and
+                Gemini-generated answers.
+              </p>
+
+              <div class="project-tech">
+                <span>FastAPI</span>
+                <span>LangChain</span>
+                <span>Gemini</span>
+                <span>PostgreSQL</span>
+                <span>pgvector</span>
+              </div>
+
+              <div class="project-links">
+                <a href="https://github.com/mahesh-bagali/pdf-rag-assistant"
+                   target="_blank" rel="noopener noreferrer">
+                  GitHub <span>↗</span>
+                </a>
+                <a href="https://smart-pdf-rag.streamlit.app/"
+                   target="_blank" rel="noopener noreferrer">
+                  Live Application <span>↗</span>
+                </a>
+                <a href="https://pdf-rag-assistant-4a95.onrender.com/docs"
+                   target="_blank" rel="noopener noreferrer">
+                  API Docs <span>↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <div>
+            <div class="section-kicker">Technical Skills</div>
+            <h2 class="section-title">Tools I work with<span class="orange">.</span></h2>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+
+          <div class="skill-card reveal">
+            <h3>Languages</h3>
+            <div class="skill-list">
+              <span>Python</span>
+              <span>SQL</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <h3>Backend Development</h3>
+            <div class="skill-list">
+              <span>FastAPI</span>
+              <span>REST APIs</span>
+              <span>SQLModel</span>
+              <span>Pydantic</span>
+              <span>JWT</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <h3>Database & Caching</h3>
+            <div class="skill-list">
+              <span>PostgreSQL</span>
+              <span>Redis</span>
+              <span>SQLAlchemy</span>
+              <span>Alembic</span>
+              <span>pgvector</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <h3>Tools & Deployment</h3>
+            <div class="skill-list">
+              <span>Git</span>
+              <span>GitHub</span>
+              <span>Docker</span>
+              <span>Pytest</span>
+              <span>Render</span>
+              <span>Linux</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <div>
+            <div class="section-kicker">Background</div>
+            <h2 class="section-title">Education<span class="orange">.</span></h2>
+          </div>
+        </div>
+
+        <div class="education-card reveal">
+          <div>
+            <h3>Bachelor of Technology</h3>
+            <p>Information Science and Engineering</p>
+            <p>Jyothy Institute of Technology · Bengaluru</p>
+          </div>
+          <div class="education-year">2024 — 2028</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact-section" id="contact">
+      <div class="container reveal">
+
+        <div class="section-kicker">Contact</div>
+        <h2 class="section-title">
+          Have a project or opportunity in mind<span class="orange">?</span>
+        </h2>
+
+        <p class="contact-description">
+          I'm always interested in connecting with people, learning new things
+          and exploring opportunities to build useful software.
+        </p>
+
+        <a href="mailto:mahesh.bagali.dev@gmail.com" class="btn btn-primary">
+          Say Hello ↗
         </a>
 
-        <a class="text-link" href="mailto:mahesh.bagali.dev@gmail.com">
-          Get in touch ↗
-        </a>
+        <div class="social-links contact-socials">
 
-        <div class="social-inline">
-          <a href="https://github.com/mahesh-bagali" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
-          <a href="https://www.linkedin.com/in/mahesh-bagali/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>
-          <a href="mailto:mahesh.bagali.dev@gmail.com">EMAIL ↗</a>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- CODE WINDOW -->
-
-    <div class="code-window" aria-label="Code editor showing developer profile">
-
-      <div class="window-top">
-        <div class="window-dots"><i></i><i></i><i></i></div>
-        <span>mahesh@backend: ~/portfolio</span>
-      </div>
-
-      <div class="window-tabs">
-        <span>developer.py</span>
-        <span>stack.json</span>
-        <span>system.config</span>
-      </div>
-
-      <div class="code-body">
-
-        <div class="code-line"><span class="line-no">01</span><span><span class="code-key">class</span> <span class="code-value">Developer</span>:</span></div>
-        <div class="code-line"><span class="line-no">02</span><span>&nbsp;&nbsp;name = <span class="code-string">"Mahesh Bagali"</span></span></div>
-        <div class="code-line"><span class="line-no">03</span><span>&nbsp;&nbsp;role = <span class="code-string">"Python Backend Developer"</span></span></div>
-        <div class="code-line"><span class="line-no">04</span><span>&nbsp;&nbsp;core = [</span></div>
-        <div class="code-line"><span class="line-no">05</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"Python"</span>, <span class="code-string">"FastAPI"</span>,</span></div>
-        <div class="code-line"><span class="line-no">06</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"PostgreSQL"</span>, <span class="code-string">"Redis"</span>,</span></div>
-        <div class="code-line"><span class="line-no">07</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"Docker"</span>, <span class="code-string">"REST APIs"</span></span></div>
-        <div class="code-line"><span class="line-no">08</span><span>&nbsp;&nbsp;]</span></div>
-        <div class="code-line"><span class="line-no">09</span><span>&nbsp;</span></div>
-        <div class="code-line"><span class="line-no">10</span><span>&nbsp;&nbsp;<span class="code-key">def</span> <span class="code-value">build</span>(self):</span></div>
-        <div class="code-line"><span class="line-no">11</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-key">return</span> <span class="code-string">"Reliable software."</span><span class="code-muted"> ▌</span></span></div>
-
-      </div>
-
-      <div class="window-bottom">
-        <span>main* &nbsp; ● Ready</span>
-        <span>PYTHON 3</span>
-      </div>
-
-    </div>
-
-    <div class="hero-index">01 — INTRODUCTION</div>
-
-  </section>
-
-  <!-- ABOUT -->
-
-  <section class="section" id="about">
-    <div class="shell">
-
-      <div class="section-head reveal">
-        <div>
-          <p class="section-kicker">01 / Profile</p>
-          <h2 class="section-title">Engineering with purpose.</h2>
-        </div>
-        <p class="section-note">
-          A backend-focused developer interested in building
-          dependable, maintainable software.
-        </p>
-      </div>
-
-      <div class="about-grid">
-
-        <div class="about-stamp reveal">
-          <span>DEVELOPER PROFILE / MB-01</span>
-          <strong>MB<span class="accent">.</span></strong>
-          <span>PYTHON · BACKEND · APIS</span>
-        </div>
-
-        <div class="about-copy reveal">
-
-          <p>
-            I enjoy turning practical problems into well-structured
-            backend applications. My work focuses on API design,
-            database integration, authentication, caching and testing.
-          </p>
-
-          <p>
-            I have built and deployed projects using FastAPI,
-            PostgreSQL, Redis and Docker. I enjoy designing reliable
-            APIs, improving database interactions and writing tests
-            that help keep applications dependable.
-          </p>
-
-          <p>
-            I am continuously improving my backend engineering skills
-            through hands-on projects and practical development.
-          </p>
-
-          <div class="about-facts">
-
-            <div class="fact">
-              <span>Primary focus</span>
-              <strong>Backend development</strong>
-            </div>
-
-            <div class="fact">
-              <span>Based in</span>
-              <strong>Bangalore, India</strong>
-            </div>
-
-            <div class="fact">
-              <span>Education</span>
-              <strong>B.Tech · Information Science</strong>
-            </div>
-
-            <div class="fact">
-              <span>Graduation</span>
-              <strong>2028</strong>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-
-  <section class="section" id="work">
-    <div class="shell">
-
-      <div class="section-head reveal">
-        <div>
-          <p class="section-kicker">02 / Selected work</p>
-          <h2 class="section-title">Built, tested, deployed.</h2>
-        </div>
-        <p class="section-note">
-          A selection of backend applications and systems
-          I've worked on.
-        </p>
-      </div>
-
-      <div class="projects">
-
-        <!-- STUDENT MANAGEMENT API -->
-
-        <article class="project-row reveal">
-
-          <span class="project-num">01 / API</span>
-
-          <div class="project-preview" aria-label="Student Management API dashboard preview">
-
-            <svg viewBox="0 0 360 220" role="img" aria-hidden="true">
-              <rect width="360" height="220" fill="#101312"/>
-              <rect width="360" height="28" fill="#1b211e"/>
-              <circle cx="14" cy="14" r="4" fill="#ff704d"/>
-              <circle cx="28" cy="14" r="4" fill="#d8b36a"/>
-              <circle cx="42" cy="14" r="4" fill="#77a88b"/>
-              <rect x="14" y="43" width="88" height="162" rx="4" fill="#171e1a"/>
-              <rect x="26" y="56" width="55" height="6" rx="3" fill="#ff704d"/>
-              <g fill="#69756d">
-                <rect x="26" y="76" width="49" height="4" rx="2"/>
-                <rect x="26" y="91" width="42" height="4" rx="2"/>
-                <rect x="26" y="106" width="50" height="4" rx="2"/>
-                <rect x="26" y="121" width="38" height="4" rx="2"/>
-              </g>
-              <text x="119" y="57" fill="#f4f2ec" font-size="12" font-family="Arial" font-weight="bold">Students overview</text>
-              <g>
-                <rect x="119" y="70" width="65" height="43" rx="4" fill="#202923" stroke="#34453a"/>
-                <rect x="193" y="70" width="65" height="43" rx="4" fill="#202923" stroke="#34453a"/>
-                <rect x="267" y="70" width="78" height="43" rx="4" fill="#202923" stroke="#34453a"/>
-              </g>
-              <g fill="#9ca89f" font-size="7" font-family="Arial">
-                <text x="127" y="84">STUDENTS</text>
-                <text x="201" y="84">COURSES</text>
-                <text x="275" y="84">ENROLLMENTS</text>
-              </g>
-              <g fill="#ff805f" font-size="17" font-family="Arial" font-weight="bold">
-                <text x="127" y="103">248</text>
-                <text x="201" y="103">16</text>
-                <text x="275" y="103">391</text>
-              </g>
-              <rect x="119" y="124" width="226" height="72" rx="4" fill="#171d19" stroke="#303a33"/>
-              <g stroke="#344139">
-                <path d="M130 145H334M130 161H334M130 177H334"/>
-              </g>
-              <g fill="#c3ccc5" font-size="7" font-family="Arial">
-                <text x="130" y="139">STUDENT</text>
-                <text x="245" y="139">STATUS</text>
-                <text x="130" y="155">Alex Morgan</text>
-                <text x="245" y="155">Active</text>
-                <text x="130" y="171">Sam Taylor</text>
-                <text x="245" y="171">Active</text>
-                <text x="130" y="187">Jordan Lee</text>
-                <text x="245" y="187">Active</text>
-              </g>
+          <a class="social-link" href="https://github.com/mahesh-bagali"
+             target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.31-3.76-1.31-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1.74 2.02 3.48 1.54.1-.72.4-1.2.72-1.48-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.68.11 2.96.72.78 1.16 1.78 1.16 3 0 4.3-2.62 5.25-5.11 5.52.4.35.76 1.02.76 2.06v3.05c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/>
             </svg>
+          </a>
 
-            <span class="project-preview-label">API / ADMIN DASHBOARD</span>
-          </div>
-
-          <div class="project-main">
-            <h3>Student Management API</h3>
-
-            <p>
-              Backend system for managing students, courses and
-              enrollments with secure authentication, role-based
-              access and efficient data retrieval.
-            </p>
-
-            <div class="project-highlights">
-              <span>JWT authentication</span>
-              <span>Redis caching</span>
-              <span>Automated tests</span>
-            </div>
-
-            <div class="project-links">
-              <a href="https://github.com/mahesh-bagali/student-management-api" target="_blank" rel="noopener noreferrer">SOURCE CODE ↗</a>
-              <a href="https://student-management-api-sg.onrender.com/docs" target="_blank" rel="noopener noreferrer">LIVE API DOCS ↗</a>
-            </div>
-          </div>
-
-          <div class="project-stack">
-            <span class="chip">FastAPI</span>
-            <span class="chip">PostgreSQL</span>
-            <span class="chip">Redis</span>
-            <span class="chip">Docker</span>
-            <span class="chip">Pytest</span>
-          </div>
-
-          <span class="project-arrow">↗</span>
-
-        </article>
-
-        <!-- URL SHORTENER API -->
-
-        <article class="project-row reveal">
-
-          <span class="project-num">02 / API</span>
-
-          <div class="project-preview" aria-label="URL Shortener analytics preview">
-
-            <svg viewBox="0 0 360 220" role="img" aria-hidden="true">
-              <rect width="360" height="220" fill="#101113"/>
-              <rect width="360" height="28" fill="#1b1c20"/>
-              <circle cx="14" cy="14" r="4" fill="#ff704d"/>
-              <circle cx="28" cy="14" r="4" fill="#d8b36a"/>
-              <circle cx="42" cy="14" r="4" fill="#77a88b"/>
-              <text x="18" y="55" fill="#f3f2ef" font-size="12" font-family="Arial" font-weight="bold">Link performance</text>
-              <rect x="18" y="68" width="324" height="45" rx="5" fill="#191d22" stroke="#343941"/>
-              <text x="30" y="84" fill="#8e969e" font-size="7" font-family="Arial">YOUR SHORT LINK</text>
-              <text x="30" y="101" fill="#ff896b" font-size="12" font-family="monospace">mb.dev/a8K2p</text>
-              <rect x="265" y="80" width="64" height="21" rx="3" fill="#ff704d"/>
-              <text x="278" y="94" fill="#171717" font-size="8" font-family="Arial" font-weight="bold">COPY URL</text>
-              <g>
-                <rect x="18" y="126" width="94" height="39" rx="4" fill="#1b2026" stroke="#343941"/>
-                <rect x="124" y="126" width="94" height="39" rx="4" fill="#1b2026" stroke="#343941"/>
-                <rect x="230" y="126" width="112" height="39" rx="4" fill="#1b2026" stroke="#343941"/>
-              </g>
-              <g fill="#9ba3aa" font-size="7" font-family="Arial">
-                <text x="28" y="140">TOTAL CLICKS</text>
-                <text x="134" y="140">LINKS CREATED</text>
-                <text x="240" y="140">CACHE HIT RATE</text>
-              </g>
-              <g fill="#f5f3ee" font-size="15" font-family="Arial" font-weight="bold">
-                <text x="28" y="158">1,284</text>
-                <text x="134" y="158">32</text>
-                <text x="240" y="158">94%</text>
-              </g>
-              <path d="M25 195 C55 190 64 178 90 184 S130 190 154 174 S196 181 218 165 S262 172 284 151 S317 157 337 143" fill="none" stroke="#ff805f" stroke-width="3"/>
-              <path d="M25 195 C55 190 64 178 90 184 S130 190 154 174 S196 181 218 165 S262 172 284 151 S317 157 337 143 L337 205 L25 205Z" fill="#ff704d" opacity=".08"/>
+          <a class="social-link" href="https://www.linkedin.com/in/mahesh-bagali/"
+             target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.45 2H3.55C2.7 2 2 2.67 2 3.5v17c0 .83.7 1.5 1.55 1.5h16.9c.85 0 1.55-.67 1.55-1.5v-17c0-.83-.7-1.5-1.55-1.5ZM8 19H5V9h3v10ZM6.5 7.7a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-4.87c0-1.16-.02-2.65-1.62-2.65-1.62 0-1.87 1.27-1.87 2.57V19h-3V9h2.88v1.37h.04c.4-.76 1.38-1.56 2.84-1.56 3.04 0 3.61 2 3.61 4.6V19Z"/>
             </svg>
+          </a>
 
-            <span class="project-preview-label">REDIRECTS / ANALYTICS</span>
-          </div>
-
-          <div class="project-main">
-            <h3>URL Shortener API</h3>
-
-            <p>
-              URL shortening service with user-owned links,
-              secure authentication, cached redirects and
-              click tracking.
-            </p>
-
-            <div class="project-highlights">
-              <span>JWT authentication</span>
-              <span>Cached redirects</span>
-              <span>Click tracking</span>
-            </div>
-
-            <div class="project-links">
-              <a href="https://github.com/mahesh-bagali/url-shortener-api" target="_blank" rel="noopener noreferrer">SOURCE CODE ↗</a>
-            </div>
-          </div>
-
-          <div class="project-stack">
-            <span class="chip">FastAPI</span>
-            <span class="chip">PostgreSQL</span>
-            <span class="chip">Redis</span>
-            <span class="chip">JWT</span>
-            <span class="chip">Pytest</span>
-          </div>
-
-          <span class="project-arrow">↗</span>
-
-        </article>
-
-        <!-- PDF RAG ASSISTANT -->
-
-        <article class="project-row reveal">
-
-          <span class="project-num">03 / APP</span>
-
-          <div class="project-preview" aria-label="PDF RAG Assistant preview">
-
-            <svg viewBox="0 0 360 220" role="img" aria-hidden="true">
-              <rect width="360" height="220" fill="#111013"/>
-              <rect width="360" height="28" fill="#201a20"/>
-              <circle cx="14" cy="14" r="4" fill="#ff704d"/>
-              <circle cx="28" cy="14" r="4" fill="#d8b36a"/>
-              <circle cx="42" cy="14" r="4" fill="#77a88b"/>
-              <rect x="17" y="43" width="91" height="160" rx="4" fill="#211b22" stroke="#40313e"/>
-              <text x="28" y="60" fill="#ff987d" font-size="8" font-family="Arial" font-weight="bold">YOUR FILES</text>
-              <rect x="27" y="72" width="70" height="28" rx="3" fill="#302530"/>
-              <rect x="27" y="107" width="70" height="28" rx="3" fill="#302530"/>
-              <g fill="#c7b9c5" font-size="7" font-family="Arial">
-                <text x="35" y="89">research.pdf</text>
-                <text x="35" y="124">notes.pdf</text>
-              </g>
-              <text x="126" y="57" fill="#f5f0f4" font-size="12" font-family="Arial" font-weight="bold">Ask your documents</text>
-              <rect x="126" y="70" width="217" height="49" rx="5" fill="#211c23" stroke="#493648"/>
-              <text x="138" y="89" fill="#c9bdc8" font-size="8" font-family="Arial">Summarize the key ideas in this PDF.</text>
-              <text x="138" y="104" fill="#ff987d" font-size="7" font-family="Arial">YOU · QUESTION</text>
-              <rect x="126" y="128" width="217" height="67" rx="5" fill="#1b211e" stroke="#35463b"/>
-              <text x="138" y="145" fill="#91c6a2" font-size="7" font-family="Arial" font-weight="bold">ASSISTANT · ANSWER</text>
-              <g fill="#c8d0ca" font-size="7" font-family="Arial">
-                <text x="138" y="160">The document explains three main ideas:</text>
-                <text x="138" y="173">architecture, data flow and evaluation.</text>
-                <text x="138" y="186">Sources: research.pdf · pages 2–4</text>
-              </g>
+          <a class="social-link" href="mailto:mahesh.bagali.dev@gmail.com" aria-label="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm-.4 4.2-6.5 5.1a1.8 1.8 0 0 1-2.2 0L4.4 8.2a1 1 0 1 1 1.2-1.6l6.4 5.1 6.4-5.1a1 1 0 0 1 1.2 1.6Z"/>
             </svg>
+          </a>
 
-            <span class="project-preview-label">PDF / RETRIEVAL / ANSWERS</span>
-          </div>
-
-          <div class="project-main">
-            <h3>PDF RAG Assistant</h3>
-
-            <p>
-              Document question-answering application that lets
-              users upload PDFs and ask questions grounded in
-              their document content.
-            </p>
-
-            <div class="project-highlights">
-              <span>PDF uploads</span>
-              <span>Vector search</span>
-              <span>Document Q&A</span>
-            </div>
-
-            <div class="project-links">
-              <a href="https://github.com/mahesh-bagali/pdf-rag-assistant" target="_blank" rel="noopener noreferrer">SOURCE CODE ↗</a>
-              <a href="https://smart-pdf-rag.streamlit.app/" target="_blank" rel="noopener noreferrer">LIVE DEMO ↗</a>
-              <a href="https://pdf-rag-assistant-4a95.onrender.com/docs" target="_blank" rel="noopener noreferrer">API DOCS ↗</a>
-            </div>
-          </div>
-
-          <div class="project-stack">
-            <span class="chip">FastAPI</span>
-            <span class="chip">PostgreSQL</span>
-            <span class="chip">pgvector</span>
-            <span class="chip">LangChain</span>
-            <span class="chip">Gemini</span>
-          </div>
-
-          <span class="project-arrow">↗</span>
-
-        </article>
-
+        </div>
       </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+
+      <div>
+        <div class="footer-name">MAHESH BAGALI.</div>
+        <p class="footer-tagline">Building useful software, one project at a time.</p>
+      </div>
+
+      <div class="footer-right">
+        <div class="social-links">
+          <a class="social-link" href="https://github.com/mahesh-bagali"
+             target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.31-3.76-1.31-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1.74 2.02 3.48 1.54.1-.72.4-1.2.72-1.48-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.68.11 2.96.72.78 1.16 1.78 1.16 3 0 4.3-2.62 5.25-5.11 5.52.4.35.76 1.02.76 2.06v3.05c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/>
+            </svg>
+          </a>
+
+          <a class="social-link" href="https://www.linkedin.com/in/mahesh-bagali/"
+             target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.45 2H3.55C2.7 2 2 2.67 2 3.5v17c0 .83.7 1.5 1.55 1.5h16.9c.85 0 1.55-.67 1.55-1.5v-17c0-.83-.7-1.5-1.55-1.5ZM8 19H5V9h3v10ZM6.5 7.7a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-4.87c0-1.16-.02-2.65-1.62-2.65-1.62 0-1.87 1.27-1.87 2.57V19h-3V9h2.88v1.37h.04c.4-.76 1.38-1.56 2.84-1.56 3.04 0 3.61 2 3.61 4.6V19Z"/>
+            </svg>
+          </a>
+
+          <a class="social-link" href="mailto:mahesh.bagali.dev@gmail.com" aria-label="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm-.4 4.2-6.5 5.1a1.8 1.8 0 0 1-2.2 0L4.4 8.2a1 1 0 1 1 1.2-1.6l6.4 5.1 6.4-5.1a1 1 0 0 1 1.2 1.6Z"/>
+            </svg>
+          </a>
+        </div>
+
+        <p class="copyright">© 2026 Mahesh Bagali. All rights reserved.</p>
+      </div>
+
     </div>
-  </section>
+  </footer>
 
-  <!-- SKILLS -->
+  <script>
+    // Mobile navigation
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
 
-  <section class="section" id="skills">
-    <div class="shell">
-
-      <div class="section-head reveal">
-        <div>
-          <p class="section-kicker">03 / Capabilities</p>
-          <h2 class="section-title">Tools of the trade.</h2>
-        </div>
-        <p class="section-note">
-          Technologies used across my projects and backend
-          development workflow.
-        </p>
-      </div>
-
-      <div class="skills-layout reveal">
-
-        <div class="skill-box">
-          <h3>Backend</h3>
-          <p>
-            Python<br>
-            FastAPI<br>
-            REST APIs<br>
-            SQLAlchemy<br>
-            SQLModel<br>
-            Pydantic<br>
-            Async programming
-          </p>
-        </div>
-
-        <div class="skill-box">
-          <h3>Data layer</h3>
-          <p>
-            PostgreSQL<br>
-            Redis<br>
-            SQL<br>
-            pgvector<br>
-            Alembic
-          </p>
-        </div>
-
-        <div class="skill-box">
-          <h3>Infrastructure</h3>
-          <p>
-            Docker<br>
-            Git & GitHub<br>
-            Render<br>
-            Linux basics<br>
-            Docker Compose
-          </p>
-        </div>
-
-        <div class="skill-box">
-          <h3>Quality & security</h3>
-          <p>
-            Pytest<br>
-            JWT<br>
-            Argon2<br>
-            Role-based access<br>
-            Rate limiting<br>
-            API testing
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- EDUCATION AND CONTACT -->
-
-  <section class="section" id="education">
-    <div class="shell">
-
-      <div class="section-head reveal">
-        <div>
-          <p class="section-kicker">04 / Background</p>
-          <h2 class="section-title">The foundation.</h2>
-        </div>
-      </div>
-
-      <div class="end-grid">
-
-        <div class="end-card reveal">
-          <p class="section-kicker">Education</p>
-          <h3>B.Tech — Information Science</h3>
-          <p><strong>Jyothy Institute of Technology</strong></p>
-          <p>Bangalore, Karnataka</p>
-          <p>Expected graduation: 2028</p>
-        </div>
-
-        <div class="end-card contact-card reveal" id="contact">
-          <p class="section-kicker">Have a project in mind?</p>
-          <h3>Let's build something useful.</h3>
-          <p>
-            Open to connecting about backend engineering,
-            projects and professional opportunities.
-          </p>
-
-          <div class="contact-links">
-            <a href="mailto:mahesh.bagali.dev@gmail.com">EMAIL ↗</a>
-            <a href="https://www.linkedin.com/in/mahesh-bagali/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>
-            <a href="https://github.com/mahesh-bagali" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<!-- FOOTER -->
-
-<footer>
-  <div class="shell footer-inner">
-
-    <span>© 2026 MAHESH BAGALI.</span>
-
-    <span>PYTHON BACKEND DEVELOPER</span>
-
-    <div class="footer-social">
-      <a href="https://github.com/mahesh-bagali" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
-      <a href="https://www.linkedin.com/in/mahesh-bagali/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>
-      <a href="mailto:mahesh.bagali.dev@gmail.com">EMAIL ↗</a>
-      <a href="#top">BACK TO TOP ↑</a>
-    </div>
-
-  </div>
-</footer>
-
-<script>
-  // Animated typing effect
-
-  const typedRole = document.getElementById("typedRole");
-
-  const rolePhrases = [
-    "BACKEND SYSTEMS",
-    "REST APIs",
-    "DATABASE-DRIVEN APPS",
-    "SCALABLE APPLICATIONS"
-  ];
-
-  let phraseIndex = 0;
-  let characterIndex = rolePhrases[0].length;
-  let deleting = false;
-
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
-  if (typedRole && !reducedMotion) {
-
-    function typeRole() {
-
-      const phrase = rolePhrases[phraseIndex];
-
-      typedRole.textContent = phrase.slice(0, characterIndex);
-
-      if (!deleting && characterIndex === phrase.length) {
-        deleting = true;
-        setTimeout(typeRole, 1450);
-        return;
-      }
-
-      if (deleting && characterIndex === 0) {
-        deleting = false;
-        phraseIndex = (phraseIndex + 1) % rolePhrases.length;
-      }
-
-      characterIndex += deleting ? -1 : 1;
-
-      setTimeout(typeRole, deleting ? 42 : 78);
-    }
-
-    setTimeout(typeRole, 1100);
-  }
-
-  // Sticky header
-
-  const header = document.querySelector(".site-header");
-
-  window.addEventListener("scroll", () => {
-    header.classList.toggle("scrolled", window.scrollY > 20);
-  });
-
-  // Mobile navigation
-
-  const menuToggle = document.getElementById("menuToggle");
-  const navLinks = document.getElementById("navLinks");
-
-  menuToggle.addEventListener("click", () => {
-
-    const isOpen = navLinks.classList.toggle("open");
-
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-
-    menuToggle.textContent = isOpen ? "CLOSE −" : "MENU +";
-  });
-
-  navLinks.querySelectorAll("a").forEach(link => {
-
-    link.addEventListener("click", () => {
-
-      navLinks.classList.remove("open");
-
-      menuToggle.setAttribute("aria-expanded", "false");
-
-      menuToggle.textContent = "MENU +";
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "×" : "☰";
     });
 
-  });
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
 
-  // Reveal sections on scroll
+    // Typing animation
+    const words = [
+      "backend systems.",
+      "REST APIs.",
+      "database solutions.",
+      "useful applications."
+    ];
 
-  if ("IntersectionObserver" in window) {
+    const typingText = document.getElementById("typingText");
+    let wordIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
 
-    const observer = new IntersectionObserver(
-      entries => {
+    function typeEffect() {
+      const currentWord = words[wordIndex];
 
-        entries.forEach(entry => {
+      if (!deleting) {
+        typingText.textContent = currentWord.substring(0, charIndex + 1);
+        charIndex++;
 
-          if (entry.isIntersecting) {
+        if (charIndex === currentWord.length) {
+          deleting = true;
+          setTimeout(typeEffect, 1400);
+          return;
+        }
+      } else {
+        typingText.textContent = currentWord.substring(0, charIndex - 1);
+        charIndex--;
 
-            entry.target.classList.add("visible");
+        if (charIndex === 0) {
+          deleting = false;
+          wordIndex = (wordIndex + 1) % words.length;
+        }
+      }
 
-            observer.unobserve(entry.target);
-          }
+      setTimeout(typeEffect, deleting ? 45 : 85);
+    }
 
-        });
+    typeEffect();
 
-      },
-      { threshold: 0.12 }
-    );
+    // Scroll reveal animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12
+    });
 
     document.querySelectorAll(".reveal").forEach(element => {
       observer.observe(element);
     });
-
-  } else {
-
-    document.querySelectorAll(".reveal").forEach(element => {
-      element.classList.add("visible");
-    });
-
-  }
-</script>
+  </script>
 
 </body>
 </html>
