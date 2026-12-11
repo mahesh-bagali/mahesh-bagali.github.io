@@ -1,6 +1,4 @@
-from pathlib import Path
-
-html = r'''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -182,10 +180,8 @@ html = r'''<!DOCTYPE html>
 </script>
 </body>
 </html>
-'''
 
-path = Path("/mnt/data/mahesh-portfolio-index.html")
-path.write_text(html, encoding="utf-8")
+
 print(f"Created complete portfolio HTML: {path.name}")
 print(f"File size: {path.stat().st_size:,} bytes")
 print("Includes: responsive layout, animated typing, 3 project previews, skills, education, GitHub, LinkedIn and email links.")
